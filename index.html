@@ -57,6 +57,7 @@ nav button.active{color:var(--gold2)}
 .empty{text-align:center;color:var(--muted);padding:28px 10px}
 .hidden{display:none!important}
 a{color:var(--gold2)}
+.suggestion-link{display:block;width:100%;text-align:center;text-decoration:none;margin-top:12px}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--gold);color:#17251d;padding:10px 16px;border-radius:20px;z-index:20;font-size:13px;display:none}
 @media(min-width:600px){.quick{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -64,7 +65,10 @@ a{color:var(--gold2)}
 <body>
 <div class="app">
 <header>
- <div class="brand"><h1>أُنس</h1><p>رَفِيقُكَ فِي الطَّاعَةِ</p></div>
+ <div class="brand">
+  <h1>أُنس</h1>
+  <p>رَفِيقُكَ فِي الطَّاعَةِ</p>
+ </div>
  <div class="ornament">۞</div>
 </header>
 
@@ -83,9 +87,16 @@ a{color:var(--gold2)}
   <button class="tile" onclick="showPage('suggestions')"><span>💡</span><b>اقتراحات</b></button>
  </div>
 
- <div class="section-head"><h2>وِردُكَ اليومي</h2><span class="muted" id="todayLabel"></span></div>
+ <div class="section-head">
+  <h2>وِردُكَ اليومي</h2>
+  <span class="muted" id="todayLabel"></span>
+ </div>
+
  <div class="card">
-  <div class="row between"><b>إنجاز الورد</b><span class="muted" id="wirdLabel">0 / 1 صفحة</span></div>
+  <div class="row between">
+   <b>إنجاز الورد</b>
+   <span class="muted" id="wirdLabel">0 / 1 صفحة</span>
+  </div>
   <div class="progress"><i id="wirdProgress"></i></div>
   <div class="row">
    <button class="secondary" onclick="changeWird(-1)">−</button>
@@ -96,14 +107,24 @@ a{color:var(--gold2)}
 
  <div class="section-head"><h2>متابعة سريعة</h2></div>
  <div class="card row between">
-  <div><b>المسبحة الإلكترونية</b><div class="muted">تابع تسبيحك اليوم</div></div>
+  <div>
+   <b>المسبحة الإلكترونية</b>
+   <div class="muted">تابع تسبيحك اليوم</div>
+  </div>
   <button class="secondary" onclick="showPage('tasbeeh')">افتح المسبحة</button>
  </div>
- <p class="muted" style="text-align:center;line-height:1.8">المحتوى القرآني يُحمّل من خدمة رقمية عند الاتصال بالإنترنت. تقدمك اليومي يُحفظ على هذا الجهاز.</p>
+
+ <p class="muted" style="text-align:center;line-height:1.8">
+  النص القرآني يُحمّل من خدمة رقمية خارجية. يُرجى التحقق من مطابقته للمصحف قبل اعتماد القراءة منه. تقدمك اليومي يُحفظ على هذا الجهاز.
+ </p>
 </section>
 
 <section id="quran" class="page">
- <div class="section-head"><h2>القرآن الكريم</h2><span class="muted">قراءة وتصفّح</span></div>
+ <div class="section-head">
+  <h2>القرآن الكريم</h2>
+  <span class="muted">قراءة وتصفّح</span>
+ </div>
+
  <div class="card">
   <label class="muted" for="surahSelect">اختر السورة</label>
   <select id="surahSelect"><option>جارٍ تحميل السور...</option></select>
@@ -112,6 +133,7 @@ a{color:var(--gold2)}
    <button class="secondary" onclick="loadSurah(1)">السورة التالية</button>
   </div>
  </div>
+
  <div id="quranStatus" class="muted" style="text-align:center;padding:12px">جارٍ الاتصال بمصدر القرآن...</div>
  <div id="surahTitle" class="surah-banner hidden"></div>
  <div id="verses"></div>
@@ -119,7 +141,10 @@ a{color:var(--gold2)}
 </section>
 
 <section id="adhkar" class="page">
- <div class="section-head"><h2>الأذكار</h2><span class="muted">أذكار مأثورة مشهورة</span></div>
+ <div class="section-head">
+  <h2>الأذكار</h2>
+  <span class="muted">أذكار مأثورة مشهورة</span>
+ </div>
  <select id="adhkarType" onchange="renderAdhkar()">
   <option value="morning">أذكار الصباح</option>
   <option value="evening">أذكار المساء</option>
@@ -130,12 +155,18 @@ a{color:var(--gold2)}
 </section>
 
 <section id="duas" class="page">
- <div class="section-head"><h2>الأدعية</h2><span class="muted">من القرآن والسنة</span></div>
+ <div class="section-head">
+  <h2>الأدعية</h2>
+  <span class="muted">من القرآن والسنة</span>
+ </div>
  <div id="duaList"></div>
 </section>
 
 <section id="tasbeeh" class="page">
- <div class="section-head"><h2>المسبحة الإلكترونية</h2><span class="muted">عداد محفوظ على جهازك</span></div>
+ <div class="section-head">
+  <h2>المسبحة الإلكترونية</h2>
+  <span class="muted">عداد محفوظ على جهازك</span>
+ </div>
  <div class="card" style="text-align:center">
   <select id="tasbeehPhrase">
    <option>سبحان الله</option>
@@ -155,19 +186,27 @@ a{color:var(--gold2)}
 </section>
 
 <section id="suggestions" class="page">
- <div class="section-head"><h2>اقتراحات</h2><span class="muted">نطوّر أُنس بمشاركتك</span></div>
+ <div class="section-head">
+  <h2>اقتراحات</h2>
+  <span class="muted">نطوّر أُنس بمشاركتك</span>
+ </div>
  <div class="card">
   <div style="font-size:34px;text-align:center">💡</div>
   <h3 style="text-align:center;color:var(--gold2)">شاركنا اقتراحك</h3>
   <p class="muted" style="line-height:1.9;text-align:center">
    اكتب اقتراحك في محادثة البوت الخاصة. سيصل إلى صاحب التطبيق فقط، ولن يراه بقية المستخدمين.
   </p>
-  <button class="primary" style="width:100%" onclick="sendSuggestion()">إرسال اقتراح</button>
+  <a class="primary suggestion-link"
+     href="https://t.me/Zad_AlZakireenBot?start=suggest"
+     onclick="return sendSuggestion(event)">إرسال اقتراح</a>
  </div>
 </section>
 
 <section id="saved" class="page">
- <div class="section-head"><h2>المحفوظات</h2><span class="muted">مواضع قراءتك</span></div>
+ <div class="section-head">
+  <h2>المحفوظات</h2>
+  <span class="muted">مواضع قراءتك</span>
+ </div>
  <div id="savedList"></div>
 </section>
 </main>
@@ -185,12 +224,23 @@ a{color:var(--gold2)}
 
 <script>
 const $=id=>document.getElementById(id);
-const today=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
+
+const today=new Date().toLocaleDateString('ar-SA',{
+ weekday:'long',
+ day:'numeric',
+ month:'long'
+});
 $('todayLabel').textContent=today;
 
 const store={
- get(k,d){try{return JSON.parse(localStorage.getItem('anas_'+k))??d}catch{return d}},
- set(k,v){try{localStorage.setItem('anas_'+k,JSON.stringify(v))}catch(e){}}
+ get(k,d){
+  try{return JSON.parse(localStorage.getItem('anas_'+k))??d}
+  catch{return d}
+ },
+ set(k,v){
+  try{localStorage.setItem('anas_'+k,JSON.stringify(v))}
+  catch(e){console.error('Storage error:',e)}
+ }
 };
 
 function toast(t){
@@ -200,8 +250,12 @@ function toast(t){
 }
 
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.toggle('active',p.id===id);
+ });
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===id);
+ });
  if(id==='saved')renderSaved();
  if(id==='adhkar')renderAdhkar();
 }
@@ -277,8 +331,11 @@ let dhikrCounts=store.get('dhikrCounts',{});
 function renderAdhkar(){
  let type=$('adhkarType').value;
  let arr=adhkar[type];
+
  $('adhkarList').innerHTML=arr.map((a,i)=>{
-  let key=type+'_'+i,c=dhikrCounts[key]||0;
+  let key=type+'_'+i;
+  let c=dhikrCounts[key]||0;
+
   return `<article class="card dhikr-card ${c>=a[1]?'done':''}">
    <div class="adhkar-text">${a[0]}</div>
    <div class="row between" style="margin-top:12px">
@@ -321,8 +378,12 @@ $('duaList').innerHTML=duas.map(d=>`
 
 function copyText(t){
  if(navigator.clipboard?.writeText){
-  navigator.clipboard.writeText(t).then(()=>toast('تم نسخ الدعاء')).catch(()=>toast('تعذّر النسخ'));
- }else toast('النسخ غير مدعوم في هذا المتصفح');
+  navigator.clipboard.writeText(t)
+   .then(()=>toast('تم نسخ الدعاء'))
+   .catch(()=>toast('تعذّر النسخ'));
+ }else{
+  toast('النسخ غير مدعوم في هذا المتصفح');
+ }
 }
 
 let tas=store.get('tasbeeh',0);
@@ -348,57 +409,120 @@ $('tasbeehPhrase').addEventListener('change',()=>{
  $('tasbeehCount').textContent=0;
 });
 
-let surahs=[],currentSurah=1,saved=store.get('savedVerses',[]);
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[ch]));
+}
+
+let surahs=[];
+let currentSurah=1;
+let saved=store.get('savedVerses',[]);
 
 async function initQuran(){
  try{
   let r=await fetch('https://api.alquran.cloud/v1/surah');
-  if(!r.ok)throw Error();
+  if(!r.ok)throw Error('Network error');
+
   let j=await r.json();
+
+  if(j.code!==200||!Array.isArray(j.data)||j.data.length!==114){
+   throw Error('Invalid surah list');
+  }
+
   surahs=j.data;
-  $('surahSelect').innerHTML=surahs.map(s=>`<option value="${s.number}">${s.number}. ${s.name} — ${s.englishName}</option>`).join('');
+
+  $('surahSelect').innerHTML=surahs.map(s=>
+   `<option value="${s.number}">${s.number}. ${escapeHtml(s.name)} — ${escapeHtml(s.englishName)}</option>`
+  ).join('');
+
   let last=store.get('lastSurah',1);
   $('surahSelect').value=last;
   await fetchSurah(last);
+
  }catch(e){
+  console.error(e);
   $('quranStatus').textContent='تعذّر تحميل قائمة السور. تحقق من اتصال الإنترنت ثم أعد فتح القسم.';
  }
 }
 
 async function fetchSurah(n){
  if(!surahs.length)return;
+
  currentSurah=Math.max(1,Math.min(114,n));
  $('surahSelect').value=currentSurah;
  $('quranStatus').textContent='جارٍ تحميل السورة...';
  $('verses').innerHTML='';
+ $('surahTitle').classList.add('hidden');
+
  try{
-  let r=await fetch(`https://api.alquran.cloud/v1/surah/${currentSurah}`);
-  if(!r.ok)throw Error();
-  let j=await r.json(),s=j.data;
+  let r=await fetch(`https://api.alquran.cloud/v1/surah/${currentSurah}/quran-uthmani`);
+
+  if(!r.ok)throw Error('HTTP '+r.status);
+
+  let j=await r.json();
+
+  if(j.code!==200||!j.data||!Array.isArray(j.data.ayahs)){
+   throw Error('Invalid Quran response');
+  }
+
+  let s=j.data;
+
+  if(s.number!==currentSurah||s.ayahs.length!==s.numberOfAyahs){
+   throw Error('Quran data validation failed');
+  }
+
   $('surahTitle').textContent=`سُورَةُ ${s.name} · ${s.numberOfAyahs} آية`;
   $('surahTitle').classList.remove('hidden');
-  $('quranStatus').textContent=`${s.revelationType==='Meccan'?'مكية':'مدنية'} · ${s.numberOfAyahs} آية`;
+
+  $('quranStatus').textContent=
+   `${s.revelationType==='Meccan'?'مكية':'مدنية'} · ${s.numberOfAyahs} آية`;
+
   $('verses').innerHTML=s.ayahs.map(a=>{
-   let id=`${s.number}:${a.numberInSurah}`,is=saved.includes(id);
+   if(!a.text||!Number.isInteger(a.numberInSurah)){
+    throw Error('Invalid ayah record');
+   }
+
+   let id=`${s.number}:${a.numberInSurah}`;
+   let is=saved.includes(id);
+
    return `<article class="card">
     <div class="row between">
      <span class="muted">${a.numberInSurah}</span>
      <button class="ghost" onclick="toggleSaved('${id}')">${is?'★':'☆'} حفظ الموضع</button>
     </div>
-    <div class="verse">${a.text} <span class="verse-num">۞</span></div>
+    <div class="verse" dir="rtl" lang="ar">
+     ${escapeHtml(a.text)}
+     <span class="verse-num">۝${a.numberInSurah}</span>
+    </div>
    </article>`;
   }).join('');
+
   store.set('lastSurah',currentSurah);
+
  }catch(e){
+  console.error(e);
   $('quranStatus').textContent='لم نتمكن من تحميل السورة. حاول مجددًا عند توفر الإنترنت.';
  }
 }
 
-$('surahSelect').addEventListener('change',e=>fetchSurah(Number(e.target.value)));
-function loadSurah(delta){fetchSurah(currentSurah+delta)}
+$('surahSelect').addEventListener('change',e=>{
+ fetchSurah(Number(e.target.value));
+});
+
+function loadSurah(delta){
+ fetchSurah(currentSurah+delta);
+}
 
 function toggleSaved(id){
- saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+ saved=saved.includes(id)
+  ?saved.filter(x=>x!==id)
+  :[...saved,id];
+
  store.set('savedVerses',saved);
  fetchSurah(currentSurah);
  toast(saved.includes(id)?'حُفظ موضع القراءة':'أزيل من المحفوظات');
@@ -409,11 +533,16 @@ function renderSaved(){
   $('savedList').innerHTML='<div class="empty">لا توجد مواضع محفوظة بعد.</div>';
   return;
  }
+
  $('savedList').innerHTML=saved.map(id=>{
   let [s,a]=id.split(':');
   let name=surahs.find(x=>x.number==s)?.name||`السورة ${s}`;
+
   return `<article class="card row between">
-   <div><b>${name}</b><div class="muted">الآية ${a}</div></div>
+   <div>
+    <b>${escapeHtml(name)}</b>
+    <div class="muted">الآية ${a}</div>
+   </div>
    <button class="secondary" onclick="openSaved(${s})">افتح السورة</button>
    <button class="ghost" onclick="removeSaved('${id}')">حذف</button>
   </article>`;
@@ -431,13 +560,28 @@ function removeSaved(id){
  renderSaved();
 }
 
-function sendSuggestion(){
+initQuran();
+
+function sendSuggestion(event){
  const url='https://t.me/Zad_AlZakireenBot?start=suggest';
- if(window.Telegram?.WebApp?.openTelegramLink){
-  Telegram.WebApp.openTelegramLink(url);
- }else{
-  window.location.href=url;
+
+ if(event)event.preventDefault();
+
+ try{
+  const webApp=window.Telegram&&window.Telegram.WebApp;
+
+  if(webApp&&typeof webApp.openTelegramLink==='function'){
+   webApp.openTelegramLink(url);
+  }else{
+   window.open(url,'_blank','noopener,noreferrer');
+  }
+
+ }catch(error){
+  console.error('Could not open Telegram suggestion chat:',error);
+  window.location.assign(url);
  }
+
+ return false;
 }
 
 try{
@@ -445,11 +589,9 @@ try{
   Telegram.WebApp.ready();
   Telegram.WebApp.expand();
   Telegram.WebApp.setHeaderColor('#102b22');
-  Telegram.WebApp.setBackgroundColor('#0b1d17');
+  Telegram.WebApp.setBackgroundColor('#0b1d17);
  }
 }catch(e){}
-
-initQuran();
 </script>
 </body>
 </html>
