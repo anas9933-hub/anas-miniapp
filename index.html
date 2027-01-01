@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,7 +10,6 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -174,12 +174,12 @@ nav button.active{color:var(--gold2)}
 .mushaf-page{
  background:#fff;
  color:#000;
- border:1px solid #d5d5d5;
- border-radius:3px;
+ border:1px solid #d8d2c4;
+ border-radius:2px;
  box-shadow:0 5px 20px #0005;
- min-height:min(76vh,820px);
- height:min(76vh,820px);
- overflow:hidden;
+ min-height:0;
+ height:auto;
+ overflow:visible;
  padding:clamp(16px,4vw,30px);
  display:flex;
  flex-direction:column;
@@ -195,14 +195,14 @@ nav button.active{color:var(--gold2)}
  margin-bottom:14px;
 }
 .mushaf-content{
- font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;
- font-size:clamp(29px,7.1vw,37px);
+ font-family:"KFGQPC Uthmanic Script HAFS","Noto Naskh Arabic",serif;
+ font-size:clamp(25px,6.2vw,34px);
  font-weight:400;
- line-height:2.05;
+ line-height:1.95;
  text-align:justify;
  direction:rtl;
- overflow:hidden;
- flex:1;
+ overflow:visible;
+ flex:none;
  display:block;
  word-spacing:0;
  color:#000;
@@ -234,21 +234,6 @@ nav button.active{color:var(--gold2)}
  color:#000;
  font-size:12px;
 }
-.mushaf-controls{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:12px 0;
- color:var(--muted);
- font-size:12px;
- direction:rtl;
- gap:8px;
-}
-.mushaf-controls button{
- flex:1;
- font-size:12px;
- padding:12px 5px;
-}
 .mushaf-hint{
  text-align:center;
  color:var(--muted);
@@ -256,10 +241,9 @@ nav button.active{color:var(--gold2)}
  margin:8px 0 12px;
 }
 @media(max-height:700px){
- .mushaf-page{height:68vh;min-height:390px}
  .mushaf-content{
-  line-height:1.9;
-  font-size:clamp(26px,6.4vw,33px);
+  line-height:1.85;
+  font-size:clamp(24px,5.8vw,31px);
  }
 }
 .adhkar-text{font-size:19px;line-height:2.05}
@@ -400,16 +384,6 @@ a{color:var(--gold2)}
    <div class="mushaf-content" id="mushafContent">جارٍ تحميل الصفحة...</div>
    <div class="mushaf-footer" id="mushafFooter">1</div>
   </div>
- </div>
-
- <div class="mushaf-controls">
-  <button class="secondary" style="order:1" onclick="changeMushafPage(-1)">
-   الصفحة السابقة ←
-  </button>
-  <span id="pageCounter" style="order:2">صفحة 1 من 604</span>
-  <button class="secondary" style="order:3" onclick="changeMushafPage(1)">
-   → الصفحة التالية
-  </button>
  </div>
 
  <div class="row" style="justify-content:center;margin:8px 0">
@@ -713,7 +687,6 @@ async function fetchMushafPage(n){
  let request=++pageRequest;
 
  $('pageSelect').value=n;
- $('pageCounter').textContent=`صفحة ${n} من 604`;
  $('mushafFooter').textContent=n;
  $('quranStatus').textContent='جارٍ تحميل الصفحة...';
  $('mushafContent').textContent='جارٍ تحميل الصفحة...';
