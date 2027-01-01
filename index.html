@@ -115,7 +115,7 @@ a{color:var(--gold2)}
  </div>
 
  <p class="muted" style="text-align:center;line-height:1.8">
-  النص القرآني يُحمّل من خدمة رقمية خارجية. يُرجى التحقق من مطابقته للمصحف قبل اعتماد القراءة منه. تقدمك اليومي يُحفظ على هذا الجهاز.
+  النص القرآني يُحمّل بالرسم العثماني من خدمة رقمية؛ تحقّق من اتصال الإنترنت قبل القراءة. تقدمك اليومي يُحفظ على هذا الجهاز.
  </p>
 </section>
 
@@ -145,6 +145,7 @@ a{color:var(--gold2)}
   <h2>الأذكار</h2>
   <span class="muted">أذكار مأثورة مشهورة</span>
  </div>
+
  <select id="adhkarType" onchange="renderAdhkar()">
   <option value="morning">أذكار الصباح</option>
   <option value="evening">أذكار المساء</option>
@@ -167,6 +168,7 @@ a{color:var(--gold2)}
   <h2>المسبحة الإلكترونية</h2>
   <span class="muted">عداد محفوظ على جهازك</span>
  </div>
+
  <div class="card" style="text-align:center">
   <select id="tasbeehPhrase">
    <option>سبحان الله</option>
@@ -190,15 +192,14 @@ a{color:var(--gold2)}
   <h2>اقتراحات</h2>
   <span class="muted">نطوّر أُنس بمشاركتك</span>
  </div>
+
  <div class="card">
   <div style="font-size:34px;text-align:center">💡</div>
   <h3 style="text-align:center;color:var(--gold2)">شاركنا اقتراحك</h3>
   <p class="muted" style="line-height:1.9;text-align:center">
    اكتب اقتراحك في محادثة البوت الخاصة. سيصل إلى صاحب التطبيق فقط، ولن يراه بقية المستخدمين.
   </p>
-  <a class="primary suggestion-link"
-     href="https://t.me/Zad_AlZakireenBot?start=suggest"
-     onclick="return sendSuggestion(event)">إرسال اقتراح</a>
+  <a class="primary suggestion-link" href="https://t.me/Zad_AlZakireenBot?start=suggest" onclick="return sendSuggestion(event)">إرسال اقتراح</a>
  </div>
 </section>
 
@@ -238,8 +239,7 @@ const store={
   catch{return d}
  },
  set(k,v){
-  try{localStorage.setItem('anas_'+k,JSON.stringify(v))}
-  catch(e){console.error('Storage error:',e)}
+  localStorage.setItem('anas_'+k,JSON.stringify(v))
  }
 };
 
@@ -290,39 +290,40 @@ function setWirdTarget(){
   drawWird();
  }
 }
+
 drawWird();
 
 const adhkar={
  morning:[
- ['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر الصباح'],
- ['اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.',1,'أبو داود والترمذي'],
- ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
- ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',3,'أبو داود والترمذي'],
- ['سبحان الله وبحمده.',100,'صحيح مسلم'],
- ['اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',1,'أبو داود']
+  ['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر الصباح'],
+  ['اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.',1,'أبو داود والترمذي'],
+  ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
+  ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',3,'أبو داود والترمذي'],
+  ['سبحان الله وبحمده.',100,'صحيح مسلم'],
+  ['اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',1,'أبو داود']
  ],
  evening:[
- ['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر المساء'],
- ['اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.',1,'أبو داود والترمذي'],
- ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
- ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',3,'أبو داود والترمذي'],
- ['سبحان الله وبحمده.',100,'صحيح مسلم'],
- ['اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',1,'أبو داود']
+  ['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر المساء'],
+  ['اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.',1,'أبو داود والترمذي'],
+  ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
+  ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',3,'أبو داود والترمذي'],
+  ['سبحان الله وبحمده.',100,'صحيح مسلم'],
+  ['اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',1,'أبو داود']
  ],
  after:[
- ['أستغفر الله.',3,'صحيح مسلم'],
- ['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.',1,'صحيح مسلم'],
- ['سبحان الله.',33,'صحيح مسلم'],
- ['الحمد لله.',33,'صحيح مسلم'],
- ['الله أكبر.',33,'صحيح مسلم'],
- ['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'صحيح مسلم']
+  ['أستغفر الله.',3,'صحيح مسلم'],
+  ['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.',1,'صحيح مسلم'],
+  ['سبحان الله.',33,'صحيح مسلم'],
+  ['الحمد لله.',33,'صحيح مسلم'],
+  ['الله أكبر.',33,'صحيح مسلم'],
+  ['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'صحيح مسلم']
  ],
  sleep:[
- ['باسمك اللهم أموت وأحيا.',1,'صحيح البخاري'],
- ['اللهم قني عذابك يوم تبعث عبادك.',3,'أبو داود والترمذي'],
- ['سبحان الله.',33,'صحيح البخاري'],
- ['الحمد لله.',33,'صحيح البخاري'],
- ['الله أكبر.',34,'صحيح البخاري']
+  ['باسمك اللهم أموت وأحيا.',1,'صحيح البخاري'],
+  ['اللهم قني عذابك يوم تبعث عبادك.',3,'أبو داود والترمذي'],
+  ['سبحان الله.',33,'صحيح البخاري'],
+  ['الحمد لله.',33,'صحيح البخاري'],
+  ['الله أكبر.',34,'صحيح البخاري']
  ]
 };
 
@@ -355,6 +356,7 @@ function countDhikr(k,max){
  renderAdhkar();
  if(dhikrCounts[k]===max)toast('أتممت الذكر، تقبّل الله منك');
 }
+
 renderAdhkar();
 
 const duas=[
@@ -426,7 +428,7 @@ let saved=store.get('savedVerses',[]);
 async function initQuran(){
  try{
   let r=await fetch('https://api.alquran.cloud/v1/surah');
-  if(!r.ok)throw Error('Network error');
+  if(!r.ok)throw Error();
 
   let j=await r.json();
 
@@ -437,7 +439,7 @@ async function initQuran(){
   surahs=j.data;
 
   $('surahSelect').innerHTML=surahs.map(s=>
-   `<option value="${s.number}">${s.number}. ${escapeHtml(s.name)} — ${escapeHtml(s.englishName)}</option>`
+   `<option value="${s.number}">${s.number}. ${s.name} — ${s.englishName}</option>`
   ).join('');
 
   let last=store.get('lastSurah',1);
@@ -445,7 +447,6 @@ async function initQuran(){
   await fetchSurah(last);
 
  }catch(e){
-  console.error(e);
   $('quranStatus').textContent='تعذّر تحميل قائمة السور. تحقق من اتصال الإنترنت ثم أعد فتح القسم.';
  }
 }
@@ -457,7 +458,6 @@ async function fetchSurah(n){
  $('surahSelect').value=currentSurah;
  $('quranStatus').textContent='جارٍ تحميل السورة...';
  $('verses').innerHTML='';
- $('surahTitle').classList.add('hidden');
 
  try{
   let r=await fetch(`https://api.alquran.cloud/v1/surah/${currentSurah}/quran-uthmani`);
@@ -479,8 +479,7 @@ async function fetchSurah(n){
   $('surahTitle').textContent=`سُورَةُ ${s.name} · ${s.numberOfAyahs} آية`;
   $('surahTitle').classList.remove('hidden');
 
-  $('quranStatus').textContent=
-   `${s.revelationType==='Meccan'?'مكية':'مدنية'} · ${s.numberOfAyahs} آية`;
+  $('quranStatus').textContent=`${s.revelationType==='Meccan'?'مكية':'مدنية'} · ${s.numberOfAyahs} آية`;
 
   $('verses').innerHTML=s.ayahs.map(a=>{
    if(!a.text||!Number.isInteger(a.numberInSurah)){
@@ -505,7 +504,6 @@ async function fetchSurah(n){
   store.set('lastSurah',currentSurah);
 
  }catch(e){
-  console.error(e);
   $('quranStatus').textContent='لم نتمكن من تحميل السورة. حاول مجددًا عند توفر الإنترنت.';
  }
 }
@@ -540,7 +538,7 @@ function renderSaved(){
 
   return `<article class="card row between">
    <div>
-    <b>${escapeHtml(name)}</b>
+    <b>${name}</b>
     <div class="muted">الآية ${a}</div>
    </div>
    <button class="secondary" onclick="openSaved(${s})">افتح السورة</button>
@@ -568,9 +566,9 @@ function sendSuggestion(event){
  if(event)event.preventDefault();
 
  try{
-  const webApp=window.Telegram&&window.Telegram.WebApp;
+  const webApp=window.Telegram && window.Telegram.WebApp;
 
-  if(webApp&&typeof webApp.openTelegramLink==='function'){
+  if(webApp && typeof webApp.openTelegramLink==='function'){
    webApp.openTelegramLink(url);
   }else{
    window.open(url,'_blank','noopener,noreferrer');
@@ -589,7 +587,7 @@ try{
   Telegram.WebApp.ready();
   Telegram.WebApp.expand();
   Telegram.WebApp.setHeaderColor('#102b22');
-  Telegram.WebApp.setBackgroundColor('#0b1d17);
+  Telegram.WebApp.setBackgroundColor('#0b1d17');
  }
 }catch(e){}
 </script>
