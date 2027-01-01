@@ -1,46 +1,60 @@
 
 
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b22">
-<title>أَنَس | رفيقك في الطاعة</title>
+<title>أُنس | رفيقك في الطاعة</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#0b1d17;--panel:#122c23;--panel2:#19382d;--gold:#d7b56d;--gold2:#f0d99d;--text:#f6f0df;--muted:#b9c6bb;--line:#315244;--green:#9eb99e}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b3b2d 0,#0b1d17 58%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro",Tahoma,sans-serif;min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer}
+:root{--bg:#0b1d17;--panel:#122c23;--panel2:#19382d;--gold:#d7b56d;--gold2:#f0d99d;--text:#f6f0df;--muted:#b9c6bb;--line:#315244}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1b3b2d 0,#0b1d17 58%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro",Tahoma,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
 header{padding:26px 4px 18px;display:flex;justify-content:space-between;align-items:center}
-.brand h1{font-size:32px;margin:0;color:var(--gold2);letter-spacing:1px}.brand p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.brand h1{font-size:32px;margin:0;color:var(--gold2)}
+.brand p{margin:5px 0 0;color:var(--muted);font-size:13px}
 .ornament{color:var(--gold);font-size:25px;border:1px solid var(--line);border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
 .hero{background:linear-gradient(135deg,#1d4333,#10271f);border:1px solid #45624c;border-radius:22px;padding:22px;position:relative;overflow:hidden}
 .hero:after{content:"۞";position:absolute;left:12px;top:-30px;font-size:130px;color:#d7b56d12}
-.hero small{color:var(--gold2)}.hero h2{font-size:22px;margin:9px 0}.hero p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+.hero small{color:var(--gold2)}
+.hero h2{font-size:22px;margin:9px 0}
+.hero p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 8px;text-align:center;color:var(--text);min-height:94px}
-.tile span{display:block;font-size:24px;margin-bottom:7px}.tile b{font-size:13px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h2{font-size:19px;margin:0;color:var(--gold2)}
+.tile span{display:block;font-size:24px;margin-bottom:7px}
+.tile b{font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}
+.section-head h2{font-size:19px;margin:0;color:var(--gold2)}
 .muted{color:var(--muted);font-size:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0}
-.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}
+.row{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between}
 .primary,.secondary,.ghost{border:0;border-radius:13px;padding:12px 16px;font-weight:700}
-.primary{background:var(--gold);color:#18251d}.secondary{background:var(--panel2);color:var(--gold2);border:1px solid var(--line)}.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.primary{background:var(--gold);color:#18251d}
+.secondary{background:var(--panel2);color:var(--gold2);border:1px solid var(--line)}
+.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
 input,select{background:#0d211a;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;width:100%;outline:none}
-.progress{height:8px;background:#294438;border-radius:9px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.progress{height:8px;background:#294438;border-radius:9px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0b1d17f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:10}
 nav button{flex:1;max-width:125px;background:none;border:0;color:var(--muted);font-size:11px;padding:6px 2px}
-nav button span{display:block;font-size:21px;margin-bottom:3px}nav button.active{color:var(--gold2)}
-.page{display:none}.page.active{display:block}
+nav button span{display:block;font-size:21px;margin-bottom:3px}
+nav button.active{color:var(--gold2)}
+.page{display:none}
+.page.active{display:block}
 .verse{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:24px;line-height:2.15;text-align:justify;color:#f7f0df}
 .verse-num{color:var(--gold);font-size:14px;white-space:nowrap}
 .surah-banner{text-align:center;padding:16px;border:1px solid var(--gold);border-radius:16px;color:var(--gold2);margin:14px 0;font-size:19px}
-.adhkar-text{font-size:19px;line-height:2.05}.counter{font-size:27px;color:var(--gold2);font-weight:800;min-width:52px;text-align:center}
+.adhkar-text{font-size:19px;line-height:2.05}
+.counter{font-size:27px;color:var(--gold2);font-weight:800;min-width:52px;text-align:center}
 .dhikr-card.done{opacity:.58;border-color:#718d70}
-.big-count{font-size:64px;color:var(--gold2);font-weight:800;text-align:center;padding:24px 0}
-.round-count{width:190px;height:190px;border-radius:50%;margin:12px auto;background:radial-gradient(circle,#254b39,#122b21);border:5px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:44px;box-shadow:0 0 0 8px #d7b56d14}
+.round-count{width:190px;height:190px;border-radius:50%;margin:12px auto;background:radial-gradient(circle,#254b39,#122b21);border:5px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:44px}
 .empty{text-align:center;color:var(--muted);padding:28px 10px}
 .hidden{display:none!important}
 a{color:var(--gold2)}
@@ -50,75 +64,101 @@ a{color:var(--gold2)}
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><h1>أَنَس</h1><p>رَفِيقُكَ فِي الطَّاعَةِ</p></div><div class="ornament">۞</div></header>
+<header>
+<div class="brand"><h1>أُنس</h1><p>رَفِيقُكَ فِي الطَّاعَةِ</p></div>
+<div class="ornament">۞</div>
+</header>
 
 <main>
 <section id="home" class="page active">
- <div class="hero"><small>السَّلامُ عَلَيْكَ</small><h2>اجعل يومك عامرًا بذكر الله</h2><p>خطوة ثابتة كل يوم؛ آية تقرؤها، وذكر تحافظ عليه، ودعاء ترفعه.</p></div>
- <div class="quick">
-  <button class="tile" onclick="showPage('quran')"><span>📖</span><b>القرآن الكريم</b></button>
-  <button class="tile" onclick="showPage('adhkar')"><span>🌿</span><b>الأذكار</b></button>
-  <button class="tile" onclick="showPage('duas')"><span>🤲</span><b>الأدعية</b></button>
- </div>
- <div class="section-head"><h2>وِردُكَ اليومي</h2><span class="muted" id="todayLabel"></span></div>
- <div class="card">
-  <div class="row between"><b>إنجاز الورد</b><span class="muted" id="wirdLabel">0 / 1 صفحة</span></div>
-  <div class="progress"><i id="wirdProgress"></i></div>
-  <div class="row"><button class="secondary" onclick="changeWird(-1)">−</button><button class="primary" style="flex:1" onclick="changeWird(1)">أتممت صفحة</button><button class="secondary" onclick="setWirdTarget()">تحديد الهدف</button></div>
- </div>
- <div class="section-head"><h2>متابعة سريعة</h2></div>
- <div class="card row between"><div><b>المسبحة الإلكترونية</b><div class="muted">تابع تسبيحك اليوم</div></div><button class="secondary" onclick="showPage('tasbeeh')">افتح المسبحة</button></div>
- <p class="muted" style="text-align:center;line-height:1.8">المحتوى القرآني يُحمّل من خدمة رقمية عند الاتصال بالإنترنت. تقدمك اليومي يُحفظ على هذا الجهاز.</p>
+<div class="hero">
+<small>السَّلامُ عَلَيْكَ</small>
+<h2>اجعل يومك عامرًا بذكر الله</h2>
+<p>خطوة ثابتة كل يوم؛ آية تقرؤها، وذكر تحافظ عليه، ودعاء ترفعه.</p>
+</div>
+<div class="quick">
+<button class="tile" onclick="showPage('quran')"><span>📖</span><b>القرآن الكريم</b></button>
+<button class="tile" onclick="showPage('adhkar')"><span>🌿</span><b>الأذكار</b></button>
+<button class="tile" onclick="showPage('duas')"><span>🤲</span><b>الأدعية</b></button>
+</div>
+<div class="section-head"><h2>وِردُكَ اليومي</h2><span class="muted" id="todayLabel"></span></div>
+<div class="card">
+<div class="row between"><b>إنجاز الورد</b><span class="muted" id="wirdLabel">0 / 1 صفحة</span></div>
+<div class="progress"><i id="wirdProgress"></i></div>
+<div class="row">
+<button class="secondary" onclick="changeWird(-1)">−</button>
+<button class="primary" style="flex:1" onclick="changeWird(1)">أتممت صفحة</button>
+<button class="secondary" onclick="setWirdTarget()">تحديد الهدف</button>
+</div>
+</div>
+<div class="section-head"><h2>متابعة سريعة</h2></div>
+<div class="card row between">
+<div><b>المسبحة الإلكترونية</b><div class="muted">تابع تسبيحك اليوم</div></div>
+<button class="secondary" onclick="showPage('tasbeeh')">افتح المسبحة</button>
+</div>
+<p class="muted" style="text-align:center;line-height:1.8">المحتوى القرآني يُحمّل من خدمة رقمية عند الاتصال بالإنترنت. تقدمك اليومي يُحفظ على هذا الجهاز.</p>
 </section>
 
 <section id="quran" class="page">
- <div class="section-head"><h2>القرآن الكريم</h2><span class="muted">قراءة وتصفّح</span></div>
- <div class="card">
-  <label class="muted" for="surahSelect">اختر السورة</label>
-  <select id="surahSelect"><option>جارٍ تحميل السور...</option></select>
-  <div class="row" style="margin-top:10px"><button class="secondary" onclick="loadSurah(-1)">السورة السابقة</button><button class="secondary" onclick="loadSurah(1)">السورة التالية</button></div>
- </div>
- <div id="quranStatus" class="muted" style="text-align:center;padding:12px">جارٍ الاتصال بمصدر القرآن...</div>
- <div id="surahTitle" class="surah-banner hidden"></div>
- <div id="verses"></div>
- <div class="muted" style="text-align:center;padding:14px">يمكنك حفظ موضع القراءة بالضغط على ☆ بجانب الآية.</div>
+<div class="section-head"><h2>القرآن الكريم</h2><span class="muted">قراءة وتصفّح</span></div>
+<div class="card">
+<label class="muted" for="surahSelect">اختر السورة</label>
+<select id="surahSelect"><option>جارٍ تحميل السور...</option></select>
+<div class="row" style="margin-top:10px">
+<button class="secondary" onclick="loadSurah(-1)">السورة السابقة</button>
+<button class="secondary" onclick="loadSurah(1)">السورة التالية</button>
+</div>
+</div>
+<div id="quranStatus" class="muted" style="text-align:center;padding:12px">جارٍ الاتصال بمصدر القرآن...</div>
+<div id="surahTitle" class="surah-banner hidden"></div>
+<div id="verses"></div>
+<div class="muted" style="text-align:center;padding:14px">يمكنك حفظ موضع القراءة بالضغط على ☆ بجانب الآية.</div>
 </section>
 
 <section id="adhkar" class="page">
- <div class="section-head"><h2>الأذكار</h2><span class="muted">أذكار مأثورة مشهورة</span></div>
- <select id="adhkarType" onchange="renderAdhkar()">
-  <option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="after">أذكار بعد الصلاة</option><option value="sleep">أذكار النوم</option>
- </select>
- <div id="adhkarList"></div>
+<div class="section-head"><h2>الأذكار</h2><span class="muted">أذكار مأثورة مشهورة</span></div>
+<select id="adhkarType" onchange="renderAdhkar()">
+<option value="morning">أذكار الصباح</option>
+<option value="evening">أذكار المساء</option>
+<option value="after">أذكار بعد الصلاة</option>
+<option value="sleep">أذكار النوم</option>
+</select>
+<div id="adhkarList"></div>
 </section>
 
 <section id="duas" class="page">
- <div class="section-head"><h2>الأدعية</h2><span class="muted">من القرآن والسنة</span></div>
- <div id="duaList"></div>
+<div class="section-head"><h2>الأدعية</h2><span class="muted">من القرآن والسنة</span></div>
+<div id="duaList"></div>
 </section>
 
 <section id="tasbeeh" class="page">
- <div class="section-head"><h2>المسبحة الإلكترونية</h2><span class="muted">عداد محفوظ على جهازك</span></div>
- <div class="card" style="text-align:center">
-  <select id="tasbeehPhrase"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>سبحان الله وبحمده</option></select>
-  <div class="round-count" id="tasbeehCount" onclick="incrementTasbeeh()">0</div>
-  <p class="muted">اضغط الدائرة للتسبيح</p>
-  <div class="row"><button class="secondary" style="flex:1" onclick="resetTasbeeh()">تصفير</button><button class="primary" style="flex:1" onclick="incrementTasbeeh()">تسبيحة +١</button></div>
- </div>
+<div class="section-head"><h2>المسبحة الإلكترونية</h2><span class="muted">عداد محفوظ على جهازك</span></div>
+<div class="card" style="text-align:center">
+<select id="tasbeehPhrase">
+<option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>سبحان الله وبحمده</option>
+</select>
+<div class="round-count" id="tasbeehCount" onclick="incrementTasbeeh()">0</div>
+<p class="muted">اضغط الدائرة للتسبيح</p>
+<div class="row">
+<button class="secondary" style="flex:1" onclick="resetTasbeeh()">تصفير</button>
+<button class="primary" style="flex:1" onclick="incrementTasbeeh()">تسبيحة +١</button>
+</div>
+</div>
 </section>
 
 <section id="saved" class="page">
- <div class="section-head"><h2>المحفوظات</h2><span class="muted">مواضع قراءتك</span></div>
- <div id="savedList"></div>
+<div class="section-head"><h2>المحفوظات</h2><span class="muted">مواضع قراءتك</span></div>
+<div id="savedList"></div>
 </section>
 </main>
 </div>
+
 <nav>
- <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button>
- <button data-page="quran" onclick="showPage('quran')"><span>۞</span>القرآن</button>
- <button data-page="adhkar" onclick="showPage('adhkar')"><span>◉</span>الأذكار</button>
- <button data-page="tasbeeh" onclick="showPage('tasbeeh')"><span>◎</span>المسبحة</button>
- <button data-page="saved" onclick="showPage('saved')"><span>☆</span>المحفوظات</button>
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button>
+<button data-page="quran" onclick="showPage('quran')"><span>۞</span>القرآن</button>
+<button data-page="adhkar" onclick="showPage('adhkar')"><span>◉</span>الأذكار</button>
+<button data-page="tasbeeh" onclick="showPage('tasbeeh')"><span>◎</span>المسبحة</button>
+<button data-page="saved" onclick="showPage('saved')"><span>☆</span>المحفوظات</button>
 </nav>
 <div class="toast" id="toast"></div>
 
@@ -127,38 +167,32 @@ const $=id=>document.getElementById(id);
 const today=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
 $('todayLabel').textContent=today;
 
-/* تخزين آمن: إذا تعذر التخزين في تلغرام يستمر التطبيق بالعمل */
 const store={
- memory:{},
- get(k,d){
-  try{
-   const raw=localStorage.getItem('anas_'+k);
-   return raw===null?(this.memory[k]??d):JSON.parse(raw);
-  }catch(e){
-   return this.memory[k]??d;
-  }
- },
- set(k,v){
-  this.memory[k]=v;
-  try{
-   localStorage.setItem('anas_'+k,JSON.stringify(v));
-  }catch(e){
-   console.warn('تعذر حفظ البيانات محليًا:',e);
-  }
- }
+memory:{},
+get(k,d){
+try{
+const v=localStorage.getItem('anas_'+k);
+return v===null?(this.memory[k]??d):JSON.parse(v);
+}catch(e){return this.memory[k]??d}
+},
+set(k,v){
+this.memory[k]=v;
+try{localStorage.setItem('anas_'+k,JSON.stringify(v))}
+catch(e){console.warn('تعذر حفظ البيانات محليًا:',e)}
+}
 };
 
 function toast(t){
- $('toast').textContent=t;
- $('toast').style.display='block';
- setTimeout(()=>$('toast').style.display='none',2100);
+$('toast').textContent=t;
+$('toast').style.display='block';
+setTimeout(()=>$('toast').style.display='none',2100);
 }
 
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- if(id==='saved')renderSaved();
- if(id==='adhkar')renderAdhkar();
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+if(id==='saved')renderSaved();
+if(id==='adhkar')renderAdhkar();
 }
 
 let target=store.get('wirdTarget',1);
@@ -166,246 +200,233 @@ let done=store.get('wirdDone',0);
 let wirdDate=store.get('wirdDate','');
 
 if(wirdDate!==new Date().toDateString()){
- done=0;
- store.set('wirdDone',0);
- store.set('wirdDate',new Date().toDateString());
+done=0;
+store.set('wirdDone',0);
+store.set('wirdDate',new Date().toDateString());
 }
 
 function drawWird(){
- $('wirdLabel').textContent=`${done} / ${target} صفحة`;
- $('wirdProgress').style.width=Math.min(100,done/target*100)+'%';
+$('wirdLabel').textContent=`${done} / ${target} صفحة`;
+$('wirdProgress').style.width=Math.min(100,done/target*100)+'%';
 }
 
 function changeWird(n){
- done=Math.max(0,done+n);
- store.set('wirdDone',done);
- drawWird();
- if(done>=target)toast('أحسنت، أتممت هدفك اليومي!');
+done=Math.max(0,done+n);
+store.set('wirdDone',done);
+drawWird();
+if(done>=target)toast('أحسنت، أتممت هدفك اليومي!');
 }
 
 function setWirdTarget(){
- let n=prompt('كم صفحة تريد أن تجعلها وردك اليومي؟',target);
- if(n!==null&&Number(n)>0){
-  target=Math.min(604,Math.floor(Number(n)));
-  store.set('wirdTarget',target);
-  drawWird();
- }
+let n=prompt('كم صفحة تريد أن تجعلها وردك اليومي؟',target);
+if(n!==null&&Number(n)>0){
+target=Math.min(604,Math.floor(Number(n)));
+store.set('wirdTarget',target);
+drawWird();
+}
 }
 drawWird();
 
 const adhkar={
- morning:[
- ['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر الصباح'],
- ['اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.',1,'أبو داود والترمذي'],
- ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
- ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',3,'أبو داود والترمذي'],
- ['سبحان الله وبحمده.',100,'صحيح مسلم'],
- ['اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',1,'أبو داود']
- ],
- evening:[
- ['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر المساء'],
- ['اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.',1,'أبو داود والترمذي'],
- ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
- ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',3,'أبو داود والترمذي'],
- ['سبحان الله وبحمده.',100,'صحيح مسلم'],
- ['اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',1,'أبو داود']
- ],
- after:[
- ['أستغفر الله.',3,'صحيح مسلم'],
- ['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.',1,'صحيح مسلم'],
- ['سبحان الله.',33,'صحيح مسلم'],
- ['الحمد لله.',33,'صحيح مسلم'],
- ['الله أكبر.',33,'صحيح مسلم'],
- ['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'صحيح مسلم']
- ],
- sleep:[
- ['باسمك اللهم أموت وأحيا.',1,'صحيح البخاري'],
- ['اللهم قني عذابك يوم تبعث عبادك.',3,'أبو داود والترمذي'],
- ['سبحان الله.',33,'صحيح البخاري'],
- ['الحمد لله.',33,'صحيح البخاري'],
- ['الله أكبر.',34,'صحيح البخاري']
- ]
+morning:[
+['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر الصباح'],
+['اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.',1,'أبو داود والترمذي'],
+['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
+['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',3,'أبو داود والترمذي'],
+['سبحان الله وبحمده.',100,'صحيح مسلم'],
+['اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',1,'أبو داود']
+],
+evening:[
+['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر المساء'],
+['اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.',1,'أبو داود والترمذي'],
+['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
+['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',3,'أبو داود والترمذي'],
+['سبحان الله وبحمده.',100,'صحيح مسلم'],
+['اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',1,'أبو داود']
+],
+after:[
+['أستغفر الله.',3,'صحيح مسلم'],
+['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.',1,'صحيح مسلم'],
+['سبحان الله.',33,'صحيح مسلم'],
+['الحمد لله.',33,'صحيح مسلم'],
+['الله أكبر.',33,'صحيح مسلم'],
+['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'صحيح مسلم']
+],
+sleep:[
+['باسمك اللهم أموت وأحيا.',1,'صحيح البخاري'],
+['اللهم قني عذابك يوم تبعث عبادك.',3,'أبو داود والترمذي'],
+['سبحان الله.',33,'صحيح البخاري'],
+['الحمد لله.',33,'صحيح البخاري'],
+['الله أكبر.',34,'صحيح البخاري']
+]
 };
 
 let dhikrCounts=store.get('dhikrCounts',{});
 
 function renderAdhkar(){
- let type=$('adhkarType').value;
- let arr=adhkar[type];
- $('adhkarList').innerHTML=arr.map((a,i)=>{
-  let key=type+'_'+i,c=dhikrCounts[key]||0;
-  return `<article class="card dhikr-card ${c>=a[1]?'done':''}">
-   <div class="adhkar-text">${a[0]}</div>
-   <div class="row between" style="margin-top:12px">
-    <span class="muted">التكرار: ${a[1]} · ${a[2]}</span>
-    <div class="row">
-     <span class="counter">${Math.max(0,a[1]-c)}</span>
-     <button class="primary" onclick="countDhikr('${key}',${a[1]})">${c>=a[1]?'تم ✓':'تسبيح'}</button>
-    </div>
-   </div>
-  </article>`;
- }).join('');
+let type=$('adhkarType').value;
+let arr=adhkar[type];
+$('adhkarList').innerHTML=arr.map((a,i)=>{
+let key=type+'_'+i;
+let c=dhikrCounts[key]||0;
+return `<article class="card dhikr-card ${c>=a[1]?'done':''}">
+<div class="adhkar-text">${a[0]}</div>
+<div class="row between" style="margin-top:12px">
+<span class="muted">التكرار: ${a[1]} · ${a[2]}</span>
+<div class="row">
+<span class="counter">${Math.max(0,a[1]-c)}</span>
+<button class="primary" onclick="countDhikr('${key}',${a[1]})">${c>=a[1]?'تم ✓':'تسبيح'}</button>
+</div></div></article>`;
+}).join('');
 }
 
 function countDhikr(k,max){
- dhikrCounts[k]=Math.min(max,(dhikrCounts[k]||0)+1);
- store.set('dhikrCounts',dhikrCounts);
- renderAdhkar();
- if(dhikrCounts[k]===max)toast('أتممت الذكر، تقبّل الله منك');
+dhikrCounts[k]=Math.min(max,(dhikrCounts[k]||0)+1);
+store.set('dhikrCounts',dhikrCounts);
+renderAdhkar();
+if(dhikrCounts[k]===max)toast('أتممت الذكر، تقبّل الله منك');
 }
 renderAdhkar();
 
 const duas=[
- ['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.','البقرة: 201'],
- ['رَبِّ زِدْنِي عِلْمًا.','طه: 114'],
- ['رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ.','آل عمران: 8'],
- ['رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي.','طه: 25–26'],
- ['رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ.','الحشر: 10'],
- ['اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.','أبو داود والنسائي']
+['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.','البقرة: 201'],
+['رَبِّ زِدْنِي عِلْمًا.','طه: 114'],
+['رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ.','آل عمران: 8'],
+['رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي.','طه: 25–26'],
+['رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ.','الحشر: 10'],
+['اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.','أبو داود والنسائي']
 ];
 
 $('duaList').innerHTML=duas.map(d=>`
- <article class="card">
-  <div class="adhkar-text">${d[0]}</div>
-  <div class="row between" style="margin-top:10px">
-   <span class="muted">${d[1]}</span>
-   <button class="ghost" onclick="copyText('${d[0]}')">نسخ الدعاء</button>
-  </div>
- </article>
-`).join('');
+<article class="card">
+<div class="adhkar-text">${d[0]}</div>
+<div class="row between" style="margin-top:10px">
+<span class="muted">${d[1]}</span>
+<button class="ghost" onclick="copyText('${d[0]}')">نسخ الدعاء</button>
+</div></article>`).join('');
 
 function copyText(t){
- if(navigator.clipboard?.writeText){
-  navigator.clipboard.writeText(t)
-   .then(()=>toast('تم نسخ الدعاء'))
-   .catch(()=>toast('تعذّر النسخ'));
- }else{
-  toast('النسخ غير مدعوم في هذا المتصفح');
- }
+if(navigator.clipboard?.writeText){
+navigator.clipboard.writeText(t).then(()=>toast('تم نسخ الدعاء')).catch(()=>toast('تعذّر النسخ'));
+}else toast('النسخ غير مدعوم في هذا المتصفح');
 }
 
 let tas=store.get('tasbeeh',0);
 $('tasbeehCount').textContent=tas;
 
 function incrementTasbeeh(){
- tas++;
- store.set('tasbeeh',tas);
- $('tasbeehCount').textContent=tas;
+tas++;
+store.set('tasbeeh',tas);
+$('tasbeehCount').textContent=tas;
 }
 
 function resetTasbeeh(){
- if(confirm('تصفير عدّاد المسبحة؟')){
-  tas=0;
-  store.set('tasbeeh',tas);
-  $('tasbeehCount').textContent=tas;
- }
+if(confirm('تصفير عدّاد المسبحة؟')){
+tas=0;
+store.set('tasbeeh',tas);
+$('tasbeehCount').textContent=tas;
+}
 }
 
 $('tasbeehPhrase').addEventListener('change',()=>{
- tas=0;
- store.set('tasbeeh',0);
- $('tasbeehCount').textContent=0;
+tas=0;
+store.set('tasbeeh',0);
+$('tasbeehCount').textContent=0;
 });
 
-let surahs=[];
-let currentSurah=1;
-let saved=store.get('savedVerses',[]);
+let surahs=[],currentSurah=1,saved=store.get('savedVerses',[]);
 
 async function initQuran(){
- try{
-  let r=await fetch('https://api.alquran.cloud/v1/surah');
-  if(!r.ok)throw Error();
-  let j=await r.json();
-  surahs=j.data;
-  $('surahSelect').innerHTML=surahs.map(s=>
-   `<option value="${s.number}">${s.number}. ${s.name} — ${s.englishName}</option>`
-  ).join('');
-  let last=store.get('lastSurah',1);
-  $('surahSelect').value=last;
-  await fetchSurah(last);
- }catch(e){
-  $('quranStatus').textContent='تعذّر تحميل قائمة السور. تحقق من اتصال الإنترنت ثم أعد فتح القسم.';
- }
+try{
+let r=await fetch('https://api.alquran.cloud/v1/surah');
+if(!r.ok)throw Error();
+let j=await r.json();
+surahs=j.data;
+$('surahSelect').innerHTML=surahs.map(s=>`<option value="${s.number}">${s.number}. ${s.name} — ${s.englishName}</option>`).join('');
+let last=store.get('lastSurah',1);
+$('surahSelect').value=last;
+await fetchSurah(last);
+}catch(e){
+$('quranStatus').textContent='تعذّر تحميل قائمة السور. تحقق من اتصال الإنترنت ثم أعد فتح القسم.';
+}
 }
 
 async function fetchSurah(n){
- if(!surahs.length)return;
- currentSurah=Math.max(1,Math.min(114,n));
- $('surahSelect').value=currentSurah;
- $('quranStatus').textContent='جارٍ تحميل السورة...';
- $('verses').innerHTML='';
- try{
-  let r=await fetch(`https://api.alquran.cloud/v1/surah/${currentSurah}`);
-  if(!r.ok)throw Error();
-  let j=await r.json(),s=j.data;
-  $('surahTitle').textContent=`سُورَةُ ${s.name} · ${s.numberOfAyahs} آية`;
-  $('surahTitle').classList.remove('hidden');
-  $('quranStatus').textContent=`${s.revelationType==='Meccan'?'مكية':'مدنية'} · ${s.numberOfAyahs} آية`;
-  $('verses').innerHTML=s.ayahs.map(a=>{
-   let id=`${s.number}:${a.numberInSurah}`,is=saved.includes(id);
-   return `<article class="card">
-    <div class="row between">
-     <span class="muted">${a.numberInSurah}</span>
-     <button class="ghost" onclick="toggleSaved('${id}')">${is?'★':'☆'} حفظ الموضع</button>
-    </div>
-    <div class="verse">${a.text} <span class="verse-num">۞</span></div>
-   </article>`;
-  }).join('');
-  store.set('lastSurah',currentSurah);
- }catch(e){
-  $('quranStatus').textContent='لم نتمكن من تحميل السورة. حاول مجددًا عند توفر الإنترنت.';
- }
+if(!surahs.length)return;
+currentSurah=Math.max(1,Math.min(114,n));
+$('surahSelect').value=currentSurah;
+$('quranStatus').textContent='جارٍ تحميل السورة...';
+$('verses').innerHTML='';
+try{
+let r=await fetch(`https://api.alquran.cloud/v1/surah/${currentSurah}`);
+if(!r.ok)throw Error();
+let j=await r.json(),s=j.data;
+$('surahTitle').textContent=`سُورَةُ ${s.name} · ${s.numberOfAyahs} آية`;
+$('surahTitle').classList.remove('hidden');
+$('quranStatus').textContent=`${s.revelationType==='Meccan'?'مكية':'مدنية'} · ${s.numberOfAyahs} آية`;
+$('verses').innerHTML=s.ayahs.map(a=>{
+let id=`${s.number}:${a.numberInSurah}`;
+let is=saved.includes(id);
+return `<article class="card">
+<div class="row between">
+<span class="muted">${a.numberInSurah}</span>
+<button class="ghost" onclick="toggleSaved('${id}')">${is?'★':'☆'} حفظ الموضع</button>
+</div>
+<div class="verse">${a.text} <span class="verse-num">۞</span></div>
+</article>`;
+}).join('');
+store.set('lastSurah',currentSurah);
+}catch(e){
+$('quranStatus').textContent='لم نتمكن من تحميل السورة. حاول مجددًا عند توفر الإنترنت.';
+}
 }
 
 $('surahSelect').addEventListener('change',e=>fetchSurah(Number(e.target.value)));
-
-function loadSurah(delta){
- fetchSurah(currentSurah+delta);
-}
+function loadSurah(delta){fetchSurah(currentSurah+delta)}
 
 function toggleSaved(id){
- saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
- store.set('savedVerses',saved);
- fetchSurah(currentSurah);
- toast(saved.includes(id)?'حُفظ موضع القراءة':'أزيل من المحفوظات');
+saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+store.set('savedVerses',saved);
+fetchSurah(currentSurah);
+toast(saved.includes(id)?'حُفظ موضع القراءة':'أزيل من المحفوظات');
 }
 
 function renderSaved(){
- if(!saved.length){
-  $('savedList').innerHTML='<div class="empty">لا توجد مواضع محفوظة بعد.</div>';
-  return;
- }
- $('savedList').innerHTML=saved.map(id=>{
-  let [s,a]=id.split(':');
-  let name=surahs.find(x=>x.number==s)?.name||`السورة ${s}`;
-  return `<article class="card row between">
-   <div><b>${name}</b><div class="muted">الآية ${a}</div></div>
-   <button class="secondary" onclick="openSaved(${s})">افتح السورة</button>
-   <button class="ghost" onclick="removeSaved('${id}')">حذف</button>
-  </article>`;
- }).join('');
+if(!saved.length){
+$('savedList').innerHTML='<div class="empty">لا توجد مواضع محفوظة بعد.</div>';
+return;
+}
+$('savedList').innerHTML=saved.map(id=>{
+let [s,a]=id.split(':');
+let name=surahs.find(x=>x.number==s)?.name||`السورة ${s}`;
+return `<article class="card row between">
+<div><b>${name}</b><div class="muted">الآية ${a}</div></div>
+<button class="secondary" onclick="openSaved(${s})">افتح السورة</button>
+<button class="ghost" onclick="removeSaved('${id}')">حذف</button>
+</article>`;
+}).join('');
 }
 
 function openSaved(n){
- showPage('quran');
- fetchSurah(n);
+showPage('quran');
+fetchSurah(n);
 }
 
 function removeSaved(id){
- saved=saved.filter(x=>x!==id);
- store.set('savedVerses',saved);
- renderSaved();
+saved=saved.filter(x=>x!==id);
+store.set('savedVerses',saved);
+renderSaved();
 }
 
 initQuran();
 
 try{
- if(window.Telegram?.WebApp){
-  Telegram.WebApp.ready();
-  Telegram.WebApp.expand();
-  Telegram.WebApp.setHeaderColor('#102b22');
-  Telegram.WebApp.setBackgroundColor('#0b1d17');
- }
+if(window.Telegram?.WebApp){
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
+Telegram.WebApp.setHeaderColor('#102b22');
+Telegram.WebApp.setBackgroundColor('#0b1d17');
+}
 }catch(e){}
 </script>
 </body>
