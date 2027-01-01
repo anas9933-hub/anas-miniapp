@@ -50,7 +50,6 @@ nav button span{display:block;font-size:21px;margin-bottom:3px}nav button.active
 .mushaf-controls{display:flex;gap:12px;margin:14px 0}.mushaf-controls button{flex:1;padding:13px;border:1px solid var(--line);border-radius:14px;background:#19382d;color:#f0d99d;font-weight:bold}
 .mushaf-hint{text-align:center;color:var(--muted);font-size:11px;margin:8px}
 .suggestion-link{display:block;text-align:center;text-decoration:none;margin-top:12px}
-.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -181,7 +180,6 @@ function changeWird(n){done=Math.max(0,done+n);store.set('wirdDone',done);drawWi
 function setWirdTarget(){let n=prompt('كم صفحة تريد أن تجعلها وردك اليومي؟',target);if(n!==null&&Number(n)>0){target=Math.min(604,Math.floor(Number(n)));store.set('wirdTarget',target);drawWird()}}
 drawWird();
 
-/* بيانات الأذكار */
 const adhkar={
 morning:[
 ['آية الكرسي: الله لا إله إلا هو الحي القيوم لا تأخذه سنة ولا نوم له ما في السماوات وما في الأرض من ذا الذي يشفع عنده إلا بإذنه يعلم ما بين أيديهم وما خلفهم ولا يحيطون بشيء من علمه إلا بما شاء وسع كرسيه السماوات والأرض ولا يؤوده حفظهما وهو العلي العظيم.',1,'البقرة: 255'],
@@ -269,7 +267,6 @@ return `<article class="card dhikr-card ${c>=a[1]?'done':''}">
 function countDhikr(k,max){dhikrCounts[k]=Math.min(max,(dhikrCounts[k]||0)+1);store.set('dhikrCounts',dhikrCounts);renderAdhkar();if(dhikrCounts[k]===max)toast('أتممت الذكر، تقبل الله منك')}
 renderAdhkar();
 
-/* الأدعية */
 const duas=[
 ['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.','البقرة: 201'],
 ['رَبِّ زِدْنِي عِلْمًا.','طه: 114'],
@@ -296,7 +293,7 @@ const duas=[
 ['اللهم اهدني وسددني.','صحيح مسلم'],
 ['اللهم إني أسألك حبك، وحب من يحبك، وحب عمل يقربني إلى حبك.','الترمذي'],
 ['اللهم أعني على حفظ كتابك وفهمه والعمل به.','دعاء عام'],
-['رب اغفر لي ولوالدي وارحمهما كما ربياني صغيرًا.','دعاء مأثور المعنى'],
+['رب اغفر لي ولوالدي وارحمهما كما ربياني صغيرًا.','دعاء عام'],
 ['اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي إليها معادي.','صحيح مسلم'],
 ['اللهم إني أسألك من الخير كله عاجله وآجله، ما علمت منه وما لم أعلم، وأعوذ بك من الشر كله عاجله وآجله، ما علمت منه وما لم أعلم.','ابن ماجه'],
 ['اللهم إني أعوذ بك من زوال نعمتك، وتحول عافيتك، وفجاءة نقمتك، وجميع سخطك.','صحيح مسلم'],
@@ -318,15 +315,13 @@ $('duaList').innerHTML=filtered.map(d=>`
 function copyText(t){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('تم نسخ الدعاء')).catch(()=>toast('تعذر النسخ'));else toast('النسخ غير مدعوم')}
 renderDuas();
 
-/* المسبحة */
 let tas=store.get('tasbeeh',0);$('tasbeehCount').textContent=tas;
 function incrementTasbeeh(){tas++;store.set('tasbeeh',tas);$('tasbeehCount').textContent=tas}
 function resetTasbeeh(){if(confirm('تصفير عداد المسبحة؟')){tas=0;store.set('tasbeeh',0);$('tasbeehCount').textContent=0}}
 $('tasbeehPhrase').addEventListener('change',()=>{tas=0;store.set('tasbeeh',0);$('tasbeehCount').textContent=0});
 
-/* القرآن: النص يأتي من مصدر إلكتروني، لا تكتب الآيات يدويًا */
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-let currentMushafPage=1,savedPages=store.get('savedPages',[]),pageRequest=0,isTurning=false;
+let currentMushafPage=store.get('lastMushafPage',1),savedPages=store.get('savedPages',[]),pageRequest=0,isTurning=false;
 function setupPageSelect(){
 $('pageSelect').innerHTML=Array.from({length:604},(_,i)=>`<option value="${i+1}">صفحة ${i+1}</option>`).join('');
 $('pageSelect').value=currentMushafPage;
@@ -417,7 +412,7 @@ $('savedList').innerHTML=savedPages.length?savedPages.sort((a,b)=>a-b).map(n=>`<
 }
 function openSavedPage(n){showPage('quran');fetchMushafPage(n)}
 function removeSavedPage(n){savedPages=savedPages.filter(x=>x!==n);store.set('savedPages',savedPages);renderSaved()}
-currentMushafPage=store.get('lastMushafPage',1);setupPageSelect();fetchMushafPage(currentMushafPage);
+setupPageSelect();fetchMushafPage(currentMushafPage);
 try{if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor('#102b22');Telegram.WebApp.setBackgroundColor('#0b1d17')}}catch(e){}
 </script>
 </body>
