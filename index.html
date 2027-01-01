@@ -8,8 +8,6 @@
 <meta name="theme-color" content="#102b22">
 <title>أُنس | رفيقك في الطاعة</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <style>
 :root {
@@ -67,10 +65,16 @@ header{
  left:12px;top:-30px;
  font-size:130px;
  color:#d7b56d12;
+ pointer-events:none;
 }
 .hero small{color:var(--gold2)}
 .hero h2{font-size:22px;margin:9px 0}
 .hero p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+.hero .waqf{
+ margin-top:14px;
+ color:var(--gold2);
+ font-weight:700;
+}
 .quick{
  display:grid;
  grid-template-columns:repeat(3,1fr);
@@ -183,6 +187,14 @@ nav button.active{color:var(--gold2)}
  padding:clamp(16px,4vw,30px);
  display:flex;
  flex-direction:column;
+ transform-origin:center center;
+ transition:opacity .24s ease,transform .24s ease;
+ opacity:1;
+ transform:translateX(0) scale(1);
+}
+.mushaf-page.turning{
+ opacity:.25;
+ transform:translateX(-12px) scale(.985);
 }
 .mushaf-head{
  display:flex;
@@ -219,13 +231,6 @@ nav button.active{color:var(--gold2)}
  font-size:.85em;
  font-weight:700;
 }
-.mushaf-content .basmala{
- display:block;
- text-align:center;
- margin:7px 0 12px;
- font-size:1em;
- color:#000;
-}
 .mushaf-footer{
  text-align:center;
  border-top:1px solid #aaa;
@@ -246,6 +251,9 @@ nav button.active{color:var(--gold2)}
   font-size:clamp(24px,5.8vw,31px);
  }
 }
+@media(prefers-reduced-motion:reduce){
+ .mushaf-page{transition:none}
+}
 .adhkar-text{font-size:19px;line-height:2.05}
 .counter{
  font-size:27px;
@@ -255,13 +263,6 @@ nav button.active{color:var(--gold2)}
  text-align:center;
 }
 .dhikr-card.done{opacity:.58;border-color:#718d70}
-.big-count{
- font-size:64px;
- color:var(--gold2);
- font-weight:800;
- text-align:center;
- padding:24px 0;
-}
 .round-count{
  width:190px;height:190px;
  border-radius:50%;
@@ -321,6 +322,7 @@ a{color:var(--gold2)}
   <small>السَّلامُ عَلَيْكَ</small>
   <h2>اجعل يومك عامرًا بذكر الله</h2>
   <p>خطوة ثابتة كل يوم؛ آية تقرؤها، وذكر تحافظ عليه، ودعاء ترفعه.</p>
+  <p class="waqf">صدقة جارية عن سائر المسلمين، الأحياء منهم والأموات.</p>
  </div>
 
  <div class="quick">
@@ -689,7 +691,9 @@ async function fetchMushafPage(n){
  $('pageSelect').value=n;
  $('mushafFooter').textContent=n;
  $('quranStatus').textContent='جارٍ تحميل الصفحة...';
- $('mushafContent').textContent='جارٍ تحميل الصفحة...';
+
+ const page=$('mushafPage');
+ page.classList.add('turning');
 
  try{
   let r=await fetch(`https://api.alquran.cloud/v1/page/${n}/quran-uthmani`);
@@ -712,7 +716,7 @@ async function fetchMushafPage(n){
    }
 
    if(a.surah.number!==lastSurah){
-    html+=`<span class="surah-mark">سُورَةُ ${escapeHtml(a.surah.name)}</span>`;
+    html+=`<span class="surah-mark">${escapeHtml(a.surah.name)}</span>`;
     lastSurah=a.surah.number;
    }
 
@@ -725,10 +729,17 @@ async function fetchMushafPage(n){
 
   store.set('lastMushafPage',n);
 
+  requestAnimationFrame(()=>{
+   if(request===pageRequest){
+    page.classList.remove('turning');
+   }
+  });
+
  }catch(e){
   if(request!==pageRequest)return;
   $('quranStatus').textContent='تعذّر تحميل الصفحة. تحقق من الإنترنت وحاول مجددًا.';
   $('mushafContent').textContent='لم يتم تحميل الصفحة.';
+  page.classList.remove('turning');
  }
 }
 
